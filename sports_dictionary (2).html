@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A5560">
+<title>قاموس الرياضة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0D7377;--teal2:#14A085;--teal-light:#E0F5F3;
+  --gold:#C9920A;--gold-light:#F0C040;
+  --purple:#6C3FC5;--purple2:#8B5CF6;--purple-light:#EDE9FF;
+  --orange:#E07B20;--orange-light:#FEF0E0;
+  --ink:#1A2E3A;--soft:#F0F8F7;--muted:#7A9AA8;--border:#C8E0DC;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:var(--soft);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%;}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,#0A5560 0%,var(--teal) 50%,var(--teal2) 100%);
+  padding:28px 20px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.header::before{content:'';position:absolute;top:-70px;left:-70px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.header::after{content:'';position:absolute;bottom:-90px;right:-50px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.header-emoji{font-size:52px;margin-bottom:8px;display:block;line-height:1;position:relative;z-index:1;}
+.header-title{font-size:28px;font-weight:900;color:#fff;margin-bottom:4px;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,0.3);}
+.header-sub{font-size:13px;color:rgba(255,255,255,0.75);position:relative;z-index:1;}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:5px 16px;border-radius:20px;margin-top:10px;position:relative;z-index:1;}
+
+/* ── DOWNLOAD ── */
+.download-wrap{display:flex;justify-content:center;padding:12px 16px 4px;background:linear-gradient(180deg,var(--teal2),#0A5560);}
+.download-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#C9920A,#F0C040);color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:900;padding:10px 24px;border-radius:24px;border:none;cursor:pointer;box-shadow:0 4px 16px rgba(201,146,10,0.4),inset 0 1px 0 rgba(255,255,255,0.3);transition:transform .15s;}
+.download-btn:active{transform:scale(0.97);}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:8px;padding:14px 14px 0;background:linear-gradient(180deg,#0A5560 0%,var(--teal) 100%);position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,0.25);}
+.tab{flex:1;border:none;background:transparent;cursor:pointer;padding:0;position:relative;}
+.tab-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:11px 6px 13px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:900;color:rgba(255,255,255,0.6);border-radius:16px 16px 0 0;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.15);border-bottom:none;transition:all .22s;position:relative;overflow:hidden;}
+.tab-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.12),transparent);pointer-events:none;}
+.tab-emoji{font-size:20px;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.3));}
+.tab.active-vocab .tab-inner{background:linear-gradient(145deg,#22C9B8,#0D7377 60%,#064A4E);border-color:rgba(255,255,255,0.35);color:#fff;box-shadow:0 -3px 14px rgba(13,115,119,0.5),inset 0 1px 0 rgba(255,255,255,0.3);transform:translateY(-4px);}
+.tab.active-raay .tab-inner{background:linear-gradient(145deg,#9B6EF0,#6C3FC5 60%,#3B1E90);border-color:rgba(255,255,255,0.35);color:#fff;box-shadow:0 -3px 14px rgba(108,63,197,0.5),inset 0 1px 0 rgba(255,255,255,0.3);transform:translateY(-4px);}
+.tab.active-tafdheel .tab-inner{background:linear-gradient(145deg,#F5A623,#E07B20 60%,#A3520C);border-color:rgba(255,255,255,0.35);color:#fff;box-shadow:0 -3px 14px rgba(224,123,32,0.5),inset 0 1px 0 rgba(255,255,255,0.3);transform:translateY(-4px);}
+.tab:not(.active-vocab):not(.active-raay):not(.active-tafdheel):hover .tab-inner{background:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);transform:translateY(-2px);}
+.tab.active-vocab::after,.tab.active-raay::after,.tab.active-tafdheel::after{content:'';position:absolute;bottom:0;left:2px;right:2px;height:4px;background:var(--soft);border-radius:2px 2px 0 0;z-index:2;}
+
+/* ── SECTIONS ── */
+.section{display:none;padding:24px 16px;max-width:740px;margin:0 auto;}
+.section.active{display:block;}
+
+/* ── 3D BOXES ── */
+.box3d-vocab{position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#22C9B8,#0D7377 55%,#064A4E);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:26px;box-shadow:0 2px 0 #095E67,0 4px 0 #074A52,0 6px 0 #064047,0 8px 0 #053440,0 12px 30px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.28);border-top:2px solid rgba(255,255,255,0.32);overflow:hidden;}
+.box3d-vocab::before{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,0.18),transparent);border-radius:20px 20px 0 0;pointer-events:none;}
+.box3d-raay{position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#9B6EF0,#6C3FC5 55%,#3B1E90);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:26px;box-shadow:0 2px 0 #4E2AA0,0 4px 0 #42238A,0 6px 0 #361C74,0 8px 0 #2A155E,0 12px 30px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.28);border-top:2px solid rgba(255,255,255,0.32);overflow:hidden;}
+.box3d-raay::before{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,0.2),transparent);border-radius:20px 20px 0 0;pointer-events:none;}
+.box3d-tafdheel{position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#F5A623,#E07B20 55%,#A3520C);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:26px;box-shadow:0 2px 0 #B5600F,0 4px 0 #9A5010,0 6px 0 #7F4010,0 8px 0 #6A3208,0 12px 30px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.28);border-top:2px solid rgba(255,255,255,0.32);overflow:hidden;}
+.box3d-tafdheel::before{content:'';position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,0.2),transparent);border-radius:20px 20px 0 0;pointer-events:none;}
+
+.watermark{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:52px;opacity:0.1;pointer-events:none;line-height:1;}
+.box-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.38);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.3);}
+.box-text{flex:1;}
+.box-ar{font-size:24px;font-weight:900;text-shadow:0 2px 6px rgba(0,0,0,0.3);letter-spacing:.5px;}
+.box-en{font-size:12px;opacity:.8;margin-top:3px;}
+.box-badge{background:rgba(255,255,255,0.22);border:1.5px solid rgba(255,255,255,0.4);color:#fff;font-size:13px;font-weight:900;padding:5px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+.box-stars{font-size:22px;letter-spacing:4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4));}
+
+/* ── WORD CARDS ── */
+.word-grid{display:flex;flex-direction:column;gap:10px;}
+.word-card{background:#fff;border-radius:14px;border:1.5px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px;transition:border-color .2s,box-shadow .2s,transform .15s;}
+.word-card:hover{border-color:var(--teal2);box-shadow:0 4px 16px rgba(13,115,119,0.12);transform:translateX(-2px);}
+.word-emoji{width:48px;height:48px;border-radius:12px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.word-content{flex:1;min-width:0;}
+.word-ar{font-size:19px;font-weight:900;color:var(--ink);line-height:1.2;}
+.word-en{font-size:13px;color:var(--muted);font-weight:400;margin-top:2px;direction:ltr;text-align:right;}
+.word-type{font-size:10px;font-weight:700;background:var(--teal-light);color:var(--teal);padding:2px 8px;border-radius:10px;display:inline-block;margin-top:4px;}
+
+/* ── SPEAK BUTTON ── */
+.speak-btn{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .1s;box-shadow:0 2px 8px rgba(13,115,119,0.3);-webkit-appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.speak-btn:active{transform:scale(0.88);}
+.speak-btn.speaking{background:var(--gold);animation:pulse .6s ease-in-out infinite alternate;}
+@keyframes pulse{from{box-shadow:0 0 0 0 rgba(201,146,10,0.5);}to{box-shadow:0 0 0 10px rgba(201,146,10,0);}}
+
+/* ── PHRASE CARDS ── */
+.phrase-grid{display:flex;flex-direction:column;gap:10px;}
+.phrase-card{background:#fff;border-radius:16px;border-right:5px solid var(--purple);border-top:1.5px solid #DDD3F8;border-bottom:1.5px solid #DDD3F8;border-left:1.5px solid #DDD3F8;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;transition:box-shadow .2s,transform .15s;}
+.phrase-card:hover{box-shadow:0 4px 18px rgba(108,63,197,0.13);transform:translateX(-2px);}
+.phrase-card.neg{border-right-color:#E53E3E;}
+.phrase-icon{width:46px;height:46px;border-radius:12px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;margin-top:2px;}
+.phrase-card.neg .phrase-icon{background:#FFF0F0;}
+.phrase-content{flex:1;min-width:0;}
+.phrase-ar{font-size:17px;font-weight:700;color:var(--ink);line-height:1.6;}
+.phrase-en{font-size:12px;color:var(--muted);margin-top:4px;direction:ltr;text-align:right;}
+.phrase-card .speak-btn{background:var(--purple);box-shadow:0 2px 8px rgba(108,63,197,0.3);margin-top:2px;}
+.phrase-card.neg .speak-btn{background:#E53E3E;}
+
+/* ── COMPARISON CARDS (أسلوب التفضيل) ── */
+.comp-grid{display:flex;flex-direction:column;gap:12px;}
+.comp-card{background:#fff;border-radius:16px;border:1.5px solid #FAD9B0;padding:16px 18px;display:flex;align-items:center;gap:12px;transition:box-shadow .2s,transform .15s;}
+.comp-card:hover{box-shadow:0 4px 18px rgba(224,123,32,0.13);transform:translateX(-2px);}
+.comp-badge{background:var(--orange-light);border:1.5px solid #FAD9B0;color:var(--orange);font-size:11px;font-weight:900;padding:3px 10px;border-radius:10px;display:inline-block;margin-top:5px;white-space:nowrap;}
+.comp-icon{width:50px;height:50px;border-radius:13px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.comp-content{flex:1;min-width:0;}
+.comp-ar{font-size:18px;font-weight:900;color:var(--ink);line-height:1.4;}
+.comp-en{font-size:12px;color:var(--muted);margin-top:3px;direction:ltr;text-align:right;}
+.comp-card .speak-btn{background:var(--orange);box-shadow:0 2px 8px rgba(224,123,32,0.3);}
+
+/* ── KEYWORD HIGHLIGHT ── */
+.kw{color:var(--teal);font-weight:900;}
+.kw-o{color:var(--orange);font-weight:900;}
+
+/* ── CATEGORY DIVIDERS ── */
+.cat-divider{display:flex;align-items:center;gap:10px;margin:20px 0 14px;}
+.cat-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#DDD,transparent);}
+.cat-pill{font-size:12px;font-weight:700;padding:5px 16px;border-radius:20px;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.cat-pos{background:#E8FDF5;color:#0A7A55;border:1px solid #A8EDD5;}
+.cat-neg{background:#FEE8E8;color:#C0392B;border:1px solid #F0B8B8;}
+.cat-raay{background:#F0EBFF;color:#5A32A3;border:1px solid #C8B8F0;}
+.cat-iqtirah{background:#FFF8E8;color:#996600;border:1px solid #F0D880;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:rgba(30,30,30,0.92);color:#fff;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;padding:10px 22px;border-radius:24px;z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:28px;color:var(--muted);font-size:13px;}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .section{padding:28px 24px;}
+  .word-card,.comp-card{padding:16px 20px;}
+  .word-ar{font-size:21px;}
+  .comp-ar{font-size:20px;}
+  .word-emoji,.comp-icon{width:54px;height:54px;font-size:30px;}
+  .box-ar{font-size:27px;}
+  .header-title{font-size:32px;}
+  .tab-inner{font-size:14px;}
+}
+@media(max-width:400px){
+  .tab-inner{font-size:11px;padding:9px 4px 11px;}
+  .tab-emoji{font-size:17px;}
+  .word-ar,.comp-ar{font-size:16px;}
+  .phrase-ar{font-size:15px;}
+  .box-ar{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="header-emoji">⚽</span>
+  <div class="header-title">قاموس الرياضة</div>
+  <div class="header-sub">Sports Dictionary — رِيَاضَتِي الْمُفَضَّلَة</div>
+  <div class="header-badge">🔊 اضغط على الزر لسماع النطق</div>
+</div>
+
+<div class="download-wrap">
+  <button class="download-btn" onclick="downloadFile()">⬇️ تنزيل الملف</button>
+</div>
+
+<div class="tabs" id="tabsRow">
+  <button class="tab active-vocab" id="tab0" onclick="switchTab('words',0)">
+    <div class="tab-inner"><span class="tab-emoji">📖</span>المفردات</div>
+  </button>
+  <button class="tab" id="tab1" onclick="switchTab('raay',1)">
+    <div class="tab-inner"><span class="tab-emoji">💬</span>الرأي</div>
+  </button>
+  <button class="tab" id="tab2" onclick="switchTab('tafdheel',2)">
+    <div class="tab-inner"><span class="tab-emoji">🏆</span>التفضيل</div>
+  </button>
+</div>
+
+<!-- ══ TAB 1: WORDS ══ -->
+<div id="words" class="section active">
+  <div class="box3d-vocab">
+    <div class="watermark">📖</div>
+    <div class="box-icon">⚽</div>
+    <div class="box-text">
+      <div class="box-ar">المفردات</div>
+      <div class="box-en">Vocabulary — Sports Words</div>
+    </div>
+    <div class="box-badge">٢٢ كلمة</div>
+  </div>
+  <div class="word-grid" id="wordGrid"></div>
+</div>
+
+<!-- ══ TAB 2: OPINION ══ -->
+<div id="raay" class="section">
+  <div class="box3d-raay">
+    <div class="watermark">💬</div>
+    <div class="box-icon">💡</div>
+    <div class="box-text">
+      <div class="box-ar">عبارات الرأي والاقتراح</div>
+      <div class="box-en">Opinion &amp; Suggestion Phrases</div>
+    </div>
+    <div class="box-stars">⭐⭐⭐</div>
+  </div>
+
+  <div class="cat-divider">
+    <div class="cat-line"></div>
+    <div class="cat-pill cat-pos">✅ إيجابي — Positive Opinion</div>
+    <div class="cat-line"></div>
+  </div>
+  <div class="phrase-grid" id="posGrid"></div>
+
+  <div class="cat-divider" style="margin-top:24px;">
+    <div class="cat-line"></div>
+    <div class="cat-pill cat-neg">❌ سلبي — Negative Opinion</div>
+    <div class="cat-line"></div>
+  </div>
+  <div class="phrase-grid" id="negGrid"></div>
+
+  <div class="cat-divider" style="margin-top:24px;">
+    <div class="cat-line"></div>
+    <div class="cat-pill cat-iqtirah">💡 اقتراح — Suggestion</div>
+    <div class="cat-line"></div>
+  </div>
+  <div class="phrase-grid" id="iqtirahGrid"></div>
+</div>
+
+<!-- ══ TAB 3: TAFDHEEL ══ -->
+<div id="tafdheel" class="section">
+  <div class="box3d-tafdheel">
+    <div class="watermark">🏆</div>
+    <div class="box-icon">⚖️</div>
+    <div class="box-text">
+      <div class="box-ar">أسلوب التفضيل</div>
+      <div class="box-en">Comparative Sentences</div>
+    </div>
+    <div class="box-badge">٦ جمل</div>
+  </div>
+
+  <div class="cat-divider">
+    <div class="cat-line"></div>
+    <div class="cat-pill cat-raay">⚖️ مقارنة — Comparison</div>
+    <div class="cat-line"></div>
+  </div>
+  <div class="comp-grid" id="compGrid"></div>
+</div>
+
+<div class="footer">📘 قاموس الرياضة • بإشراف المعلم محمود</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════ DATA ═══════════════ */
+
+const words = [
+  {ar:'رِيَاضَتِي الْمُفَضَّلَة',  en:'My favourite sport',         emoji:'⭐', type:'مركب اسمي'},
+  {ar:'كُرَةُ الْقَدَم',             en:'Football / Soccer',          emoji:'⚽', type:'اسم'},
+  {ar:'أُفَضِّل',                    en:'I prefer',                   emoji:'👍', type:'فعل'},
+  {ar:'مُمْتِعَة',                   en:'Enjoyable / Fun',            emoji:'😊', type:'صفة'},
+  {ar:'اللُّعْبَةُ الشَّعْبِيَّة',  en:'Popular game',               emoji:'🌍', type:'مركب اسمي'},
+  {ar:'الْأُولَى فِي الْعَالَم',    en:'Number one in the world',     emoji:'🏆', type:'تعبير'},
+  {ar:'الْكْرِيكِت',                en:'Cricket',                    emoji:'🏏', type:'اسم'},
+  {ar:'الْهِنْد',                    en:'India',                      emoji:'🇮🇳', type:'اسم علم'},
+  {ar:'أَصْدِقَائِي',               en:'My friends',                  emoji:'👫', type:'اسم'},
+  {ar:'الْمَلْعَب',                  en:'The stadium / pitch',        emoji:'🏟️', type:'اسم'},
+  {ar:'يَتَكَوَّن مِن',             en:'Consists of',                emoji:'🔢', type:'فعل'},
+  {ar:'فَرِيقَيْن',                 en:'Two teams',                  emoji:'👥', type:'مثنى'},
+  {ar:'أَحَدَ عَشَرَ لَاعِبًا',    en:'Eleven players',              emoji:'🕐', type:'عدد'},
+  {ar:'لَاعِبِي الْمُفَضَّل',       en:'My favourite player',        emoji:'⭐', type:'مركب اسمي'},
+  {ar:'رُونَالْدُو',                en:'Ronaldo',                    emoji:'🇵🇹', type:'اسم علم'},
+  {ar:'مِيسِي',                     en:'Messi',                      emoji:'🇦🇷', type:'اسم علم'},
+  {ar:'كُرَةُ السَّلَّة',           en:'Basketball',                  emoji:'🏀', type:'اسم'},
+  {ar:'كُرَةُ الْبُولِينْج',        en:'Bowling ball',               emoji:'🎳', type:'اسم'},
+  {ar:'كُرَةُ الْمَاء',             en:'Water polo ball',            emoji:'🌊', type:'اسم'},
+  {ar:'كُرَةُ الْجُولْف',           en:'Golf ball',                  emoji:'⛳', type:'اسم'},
+  {ar:'كُرَةُ الْيَد',              en:'Handball',                   emoji:'🤾', type:'اسم'},
+  {ar:'مُثِيرَة',                   en:'Exciting / Thrilling',       emoji:'🔥', type:'صفة'},
+];
+
+const posOpinions = [
+  {ar:'رِيَاضَتِي الْمُفَضَّلَةُ كُرَةُ الْقَدَم', en:'My favourite sport is football', emoji:'⚽', neg:false},
+  {ar:'أَنَا أُفَضِّلُ كُرَةَ الْقَدَمِ لِأَنَّهَا مُمْتِعَة', en:'I prefer football because it is enjoyable', emoji:'😊', neg:false},
+  {ar:'كُرَةُ الْقَدَمِ هِيَ اللُّعْبَةُ الشَّعْبِيَّةُ الْأُولَى فِي الْعَالَم', en:'Football is the most popular game in the world', emoji:'🌍', neg:false},
+  {ar:'أَنَا أُحِبُّ أَنْ أَلْعَبَ كُرَةَ الْقَدَمِ مَعَ أَصْدِقَائِي فِي الْمَلْعَب', en:'I love playing football with my friends at the stadium', emoji:'👫', neg:false},
+  {ar:'لَاعِبِي الْمُفَضَّلُ رُونَالْدُو', en:'My favourite player is Ronaldo', emoji:'🇵🇹', neg:false},
+  {ar:'فِي رَأْيِي، كُرَةُ الْقَدَمِ أَفْضَلُ مِنْ كُرَةِ السَّلَّة', en:'In my opinion, football is better than basketball', emoji:'⚽', neg:false},
+];
+
+const negOpinions = [
+  {ar:'الْكْرِيكِتْ هُوَ اللُّعْبَةُ الشَّعْبِيَّةُ الْأُولَى فِي الْهِنْدِ، بَيْنَمَا كُرَةُ الْقَدَمِ هِيَ الْأُولَى فِي الْعَالَم', en:'Cricket is number one in India, whereas football is number one in the world', emoji:'🏏', neg:true},
+  {ar:'وَرُونَالْدُو أَفْضَلُ مِنْ مِيسِي', en:'And Ronaldo is better than Messi', emoji:'⭐', neg:true},
+];
+
+const iqtirahOpinions = [
+  {ar:'أَنَا أَقْتَرِحُ كُرَةَ الْقَدَمِ لِأَنَّهَا مُثِيرَة', en:'I suggest football because it is exciting', emoji:'💡', neg:false},
+];
+
+const comparisons = [
+  {ar:'كُرَةُ الْقَدَمِ أَفْضَلُ مِنْ كُرَةِ السَّلَّة',  en:'Football is better than basketball',         emoji:'⚽', key:'أَفْضَل', en_key:'better'},
+  {ar:'كُرَةُ الْبُولِينْجِ أَكْبَرُ مِنْ كُرَةِ الْمَاء',  en:'A bowling ball is bigger than a water polo ball', emoji:'🎳', key:'أَكْبَر', en_key:'bigger'},
+  {ar:'رُونَالْدُو أَفْضَلُ مِنْ مِيسِي',                   en:'Ronaldo is better than Messi',               emoji:'🇵🇹', key:'أَفْضَل', en_key:'better'},
+  {ar:'الطَّائِرَةُ أَسْرَعُ مِنَ السَّيَّارَة',             en:'A plane is faster than a car',               emoji:'✈️', key:'أَسْرَع', en_key:'faster'},
+  {ar:'كُرَةُ الْيَدِ أَسْهَلُ مِنْ كُرَةِ الْمَاء',        en:'Handball is easier than water polo',         emoji:'🤾', key:'أَسْهَل', en_key:'easier'},
+  {ar:'كُرَةُ الْقَدَمِ أَسْرَعُ مِنْ كُرَةِ الْجُولْف',    en:'Football is faster than golf',               emoji:'⚽', key:'أَسْرَع', en_key:'faster'},
+];
+
+/* ═══════════════ BUILD CARDS ═══════════════ */
+
+function buildWordCard(w) {
+  return `<div class="word-card">
+    <div class="word-emoji">${w.emoji}</div>
+    <div class="word-content">
+      <div class="word-ar">${w.ar}</div>
+      <div class="word-en">${w.en}</div>
+      <span class="word-type">${w.type}</span>
+    </div>
+    <button class="speak-btn" data-text="${encodeURIComponent(w.ar)}" onclick="speakWord(this)">🔊</button>
+  </div>`;
+}
+
+function buildPhraseCard(p) {
+  return `<div class="phrase-card${p.neg?' neg':''}">
+    <div class="phrase-icon">${p.emoji}</div>
+    <div class="phrase-content">
+      <div class="phrase-ar">${p.ar}</div>
+      <div class="phrase-en">${p.en}</div>
+    </div>
+    <button class="speak-btn" data-text="${encodeURIComponent(p.ar)}" onclick="speakWord(this)">🔊</button>
+  </div>`;
+}
+
+function buildCompCard(c) {
+  // highlight the key word
+  const arHighlighted = c.ar.replace(c.key, `<span class="kw-o">${c.key}</span>`);
+  const enHighlighted = c.en.replace(c.en_key, `<b>${c.en_key}</b>`);
+  return `<div class="comp-card">
+    <div class="comp-icon">${c.emoji}</div>
+    <div class="comp-content">
+      <div class="comp-ar">${arHighlighted}</div>
+      <div class="comp-en">${enHighlighted}</div>
+      <span class="comp-badge">أَفْعَل مِن — ${c.key}</span>
+    </div>
+    <button class="speak-btn" data-text="${encodeURIComponent(c.ar)}" onclick="speakWord(this)">🔊</button>
+  </div>`;
+}
+
+document.getElementById('wordGrid').innerHTML     = words.map(buildWordCard).join('');
+document.getElementById('posGrid').innerHTML      = posOpinions.map(buildPhraseCard).join('');
+document.getElementById('negGrid').innerHTML      = negOpinions.map(buildPhraseCard).join('');
+document.getElementById('iqtirahGrid').innerHTML  = iqtirahOpinions.map(buildPhraseCard).join('');
+document.getElementById('compGrid').innerHTML     = comparisons.map(buildCompCard).join('');
+
+/* ═══════════════ TABS ═══════════════ */
+const tabClasses = ['active-vocab','active-raay','active-tafdheel'];
+const tabIds     = ['words','raay','tafdheel'];
+
+function switchTab(id, idx) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  for (let i = 0; i < 3; i++) {
+    document.getElementById('tab'+i).classList.remove(...tabClasses);
+  }
+  document.getElementById('tab'+idx).classList.add(tabClasses[idx]);
+}
+
+/* ═══════════════ TOAST ═══════════════ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ═══════════════ SPEECH ═══════════════ */
+let voicesLoaded = false;
+let arVoice = null;
+let currentBtn = null;
+const synth = window.speechSynthesis;
+
+function loadVoices() {
+  if (voicesLoaded) return;
+  const all = synth ? synth.getVoices() : [];
+  arVoice = all.find(v => v.lang === 'ar-SA')
+          || all.find(v => v.lang === 'ar-EG')
+          || all.find(v => v.lang.startsWith('ar'))
+          || null;
+  if (all.length > 0) voicesLoaded = true;
+}
+
+if (synth) { synth.onvoiceschanged = loadVoices; loadVoices(); }
+
+function speakWord(btn) {
+  const text = decodeURIComponent(btn.getAttribute('data-text'));
+  if (!synth) { showToast('⚠️ المتصفح لا يدعم الصوت'); return; }
+
+  synth.cancel();
+  if (currentBtn && currentBtn !== btn) {
+    currentBtn.classList.remove('speaking'); currentBtn.textContent = '🔊';
+  }
+  if (currentBtn === btn) {
+    currentBtn = null; btn.classList.remove('speaking'); btn.textContent = '🔊'; return;
+  }
+
+  loadVoices();
+  function makeUtt() {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA'; u.rate = 0.82; u.pitch = 1.05; u.volume = 1;
+    if (arVoice) u.voice = arVoice;
+    return u;
+  }
+
+  const utt = makeUtt();
+  currentBtn = btn; btn.classList.add('speaking'); btn.textContent = '⏸';
+
+  utt.onend = () => { btn.classList.remove('speaking'); btn.textContent = '🔊'; if (currentBtn === btn) currentBtn = null; };
+  utt.onerror = (e) => { btn.classList.remove('speaking'); btn.textContent = '🔊'; if (currentBtn === btn) currentBtn = null; if (e.error !== 'interrupted') showToast('⚠️ تعذّر تشغيل الصوت'); };
+
+  if (synth.paused) synth.resume();
+  synth.speak(utt);
+
+  // iOS retry
+  setTimeout(() => {
+    if (synth.speaking || synth.pending) return;
+    const u2 = makeUtt(); u2.onend = utt.onend; u2.onerror = utt.onerror;
+    synth.speak(u2);
+  }, 400);
+}
+
+/* ═══════════════ DOWNLOAD ═══════════════ */
+function downloadFile() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'sports_dictionary.html';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+  showToast('✅ جاري التنزيل...');
+}
+</script>
+</body>
+</html>
